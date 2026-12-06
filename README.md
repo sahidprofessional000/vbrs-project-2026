@@ -208,12 +208,11 @@ Open `http://localhost:3000` in Google Chrome / Edge / Firefox with WebGL 2.0 en
 - **Subject:** Software Engineering – ABL / PBL Project (`2026–2027`)
 - **Faculty Project Guide:** **Dr. Firoz**, Ph.D.
 - **Project Team:**
-  1. **Sajja Niskala** (`23BQ1A4248`)
-  2. **Shaik Sahana** (`23BQ1A4251`)
-  3. **Sai Dinesh Sakhamuri** (`23BQ1A4249`)
-  4. **Shaik Sahid** (`23BQ1A4253`)
-  5. **Saikam Venkata Phanindra Reddy** (`23BQ1A4250`)
-
+ 1. **Shaik Sahid** (`2025DAMBT11458`)
+  2. **Shaik Sahana** (`2025DAMBT11457`)
+  3. **Sajja niskala** (`2025DAMBT11456`)
+  4. **Saikam Venkata Phanindra Reddy** (`2025DAMBT11455`)
+  5. **Sai Dinesh Sakhamuri** (`2025DAMBT11454`)
 ---
 
 ## 12. License
