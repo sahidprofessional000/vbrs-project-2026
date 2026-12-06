@@ -15,7 +15,10 @@ export async function executePurge() {
     'customer.sarah@vbrs.local',
   ];
 
-  const genuineEmails = ['sahid.0777777@gmail.com'];
+  const genuineEmails = (process.env.PROTECTED_USER_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
   const testEmailRegex = /^(m\d|audit|sec|exp|test|temp|dummy|fake|loadtest)\./i;
 
   // Exact BEFORE counts
@@ -247,29 +250,31 @@ export async function executePurge() {
   }
   console.log('✅ Relational integrity confirmed: 0 orphan rows across all tables.');
 
-  // Verify Genuine Customer Sahid Sk
-  const sahid = await prisma.user.findUnique({
-    where: { email: 'sahid.0777777@gmail.com' },
-    include: {
-      vehicles: true,
-      breakdownReports: true,
-      reviewsGiven: true,
-      savedAddresses: true,
-    },
-  });
+  // Verify Genuine Customer accounts if specified in PROTECTED_USER_EMAILS
+  for (const email of genuineEmails) {
+    const protectedUser = await prisma.user.findUnique({
+      where: { email },
+      include: {
+        vehicles: true,
+        breakdownReports: true,
+        reviewsGiven: true,
+        savedAddresses: true,
+      },
+    });
 
-  if (!sahid) {
-    throw new Error('CRITICAL FAILURE: Sahid Sk record missing!');
+    if (!protectedUser) {
+      throw new Error(`CRITICAL FAILURE: Protected user record (${email}) missing!`);
+    }
+
+    console.log('\n--- GENUINE CUSTOMER INTEGRITY CONFIRMATION ---');
+    console.log(`Customer: ${protectedUser.fullName}`);
+    console.log(`Role: ${protectedUser.role}`);
+    console.log(`Vehicles: ${protectedUser.vehicles.length} (${protectedUser.vehicles.map((v) => `${v.year} ${v.make} ${v.model} [${v.licensePlate}]`).join(', ')})`);
+    console.log(`Breakdown Reports: ${protectedUser.breakdownReports.length}`);
+    console.log(`Reviews: ${protectedUser.reviewsGiven.length}`);
+    console.log(`Saved Addresses: ${protectedUser.savedAddresses.length}`);
+    console.log('✅ Genuine customer data 100% intact.');
   }
-
-  console.log('\n--- GENUINE CUSTOMER INTEGRITY CONFIRMATION ---');
-  console.log(`Customer: ${sahid.fullName} (${sahid.email})`);
-  console.log(`Role: ${sahid.role}`);
-  console.log(`Vehicles: ${sahid.vehicles.length} (${sahid.vehicles.map((v) => `${v.year} ${v.make} ${v.model} [${v.licensePlate}]`).join(', ')})`);
-  console.log(`Breakdown Reports: ${sahid.breakdownReports.length}`);
-  console.log(`Reviews: ${sahid.reviewsGiven.length}`);
-  console.log(`Saved Addresses: ${sahid.savedAddresses.length}`);
-  console.log('✅ Genuine customer data 100% intact.');
 }
 
 // Only execute when invoked with --execute flag

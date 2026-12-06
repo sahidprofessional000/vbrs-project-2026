@@ -42,7 +42,7 @@ You can run PostgreSQL either natively on your host machine, inside WSL2, or via
    Execute the following SQL commands:
    ```sql
    -- Create platform administrative user
-   CREATE USER vbrs_admin WITH PASSWORD 'vbrs_secure_password_dev_123';
+   CREATE USER vbrs_admin WITH PASSWORD '<your_secure_postgres_password>';
 
    -- Create operational production database
    CREATE DATABASE vbrs_db OWNER vbrs_admin;
@@ -76,9 +76,9 @@ VBRS includes pre-configured environment templates. Create your environment file
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=vbrs_admin
-DB_PASSWORD=vbrs_secure_password_dev_123
-DB_NAME=vbrs_db
-DATABASE_URL="postgresql://vbrs_admin:vbrs_secure_password_dev_123@localhost:5432/vbrs_db?schema=public"
+DB_PASSWORD=<your_secure_postgres_password>
+
+DATABASE_URL="postgresql://vbrs_admin:<your_secure_postgres_password>@localhost:5432/vbrs_db?schema=public"
 
 # Backend Configuration
 BACKEND_PORT=4000
@@ -86,9 +86,9 @@ BACKEND_URL=http://localhost:4000
 NODE_ENV=development
 
 # JWT Cryptographic Secrets (Bcrypt 12-round hashing)
-JWT_ACCESS_SECRET=vbrs_jwt_access_super_secret_key_dev_2026_xyz
+JWT_ACCESS_SECRET=<generate_64_char_random_hex_secret>
 JWT_ACCESS_EXPIRATION=15m
-JWT_REFRESH_SECRET=vbrs_jwt_refresh_super_secret_key_dev_2026_abc
+JWT_REFRESH_SECRET=<generate_different_64_char_random_hex_secret>
 JWT_REFRESH_EXPIRATION=7d
 
 # File Upload Policies
@@ -107,10 +107,10 @@ Ensure `backend/.env` contains the identical `DATABASE_URL` and JWT secrets:
 ```env
 PORT=4000
 NODE_ENV=development
-DATABASE_URL="postgresql://vbrs_admin:vbrs_secure_password_dev_123@localhost:5432/vbrs_db?schema=public"
-JWT_ACCESS_SECRET="vbrs_jwt_access_super_secret_key_dev_2026_xyz"
+DATABASE_URL="postgresql://vbrs_admin:<your_secure_postgres_password>@localhost:5432/vbrs_db?schema=public"
+JWT_ACCESS_SECRET="<generate_64_char_random_hex_secret>"
 JWT_ACCESS_EXPIRATION="15m"
-JWT_REFRESH_SECRET="vbrs_jwt_refresh_super_secret_key_dev_2026_abc"
+JWT_REFRESH_SECRET="<generate_different_64_char_random_hex_secret>"
 JWT_REFRESH_EXPIRATION="7d"
 UPLOAD_DESTINATION="./uploads"
 MAX_FILE_SIZE_MB=5
@@ -223,7 +223,7 @@ cd backend
 npm run test
 
 # Run full E2E test suite (168 tests across 11 suites)
-$env:DATABASE_URL="postgresql://vbrs_admin:vbrs_secure_password_dev_123@localhost:5432/vbrs_test_db?schema=public"
+$env:DATABASE_URL="postgresql://vbrs_admin:<your_postgres_password>@localhost:5432/vbrs_test_db?schema=public"
 npx jest --config ./test/jest-e2e.json --runInBand
 ```
 

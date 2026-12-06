@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="420" height="100">
+  <rect x="1" y="1" width="418" height="98" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+  <polygon points="30,22 52,22 65,78 46,78" fill="#a82620" />
+  <polygon points="72,22 92,22 68,78 52,78" fill="#0f2b48" />
+  <circle cx="96" cy="70" r="7" fill="#0284c7" />
+  <text x="122" y="54" fill="#0f2b48" font-family="'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="3">VBRS</text>
+  <text x="122" y="76" fill="#475569" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">VEHICLE BREAKDOWN REPORTING SYSTEM</text>
+</svg>

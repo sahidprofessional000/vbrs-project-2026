@@ -16,8 +16,11 @@ async function dryRunCleanup() {
     'customer.sarah@vbrs.local',
   ];
 
-  // Genuine emails
-  const genuineEmails = ['sahid.0777777@gmail.com'];
+  // Genuine emails (configured via PROTECTED_USER_EMAILS comma-separated env var)
+  const genuineEmails = (process.env.PROTECTED_USER_EMAILS || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
 
   // Test regex
   const testEmailRegex = /^(m\d|audit|sec|exp|test|temp|dummy|fake|loadtest)\./i;

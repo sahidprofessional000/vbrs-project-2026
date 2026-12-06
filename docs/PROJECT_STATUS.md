@@ -153,7 +153,7 @@
   - **Zero Orphan Rows & Foreign Key Integrity**:
     - Executed raw SQL engine-level relational checks: 0 orphan vehicles, 0 orphan mechanic profiles, 0 orphan breakdown reports, 0 orphan service requests, 0 orphan reviews.
   - **100% Genuine User & Fleet Preservation**:
-    - Authenticated customer Sahid Sk (`sahid.0777777@gmail.com`) 100% preserved: 2026 BMW M4 (`TS28 U0056`), 8 genuine breakdown reports, 1 verified review, and 2 dispatch bookmarks.
+    - Authenticated genuine customer account (`PROTECTED_USER_EMAILS`) 100% preserved: 2026 BMW M4 (`TS28 U0056`), 8 genuine breakdown reports, 1 verified review, and 2 dispatch bookmarks.
     - Canonical platform mechanics preserved: Marcus Sterling (`mechanic.marcus@vbrs.local`, APPROVED) and Alex Vance (`mechanic.alex@vbrs.local`, PENDING).
   - **Before vs. After Database Ledger**:
     - `User`: 250 -> **6** (-244)

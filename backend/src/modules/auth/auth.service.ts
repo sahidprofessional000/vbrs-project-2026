@@ -312,9 +312,10 @@ export class AuthService {
    * Helper: Generate access & refresh tokens
    */
   private async generateTokens(userId: string, email: string, role: string) {
-    const accessSecret =
-      this.configService.get<string>('JWT_ACCESS_SECRET') ||
-      'vbrs_jwt_access_super_secret_key_dev_2026_xyz';
+    const accessSecret = this.configService.get<string>('JWT_ACCESS_SECRET');
+    if (!accessSecret) {
+      throw new Error('JWT_ACCESS_SECRET environment variable must be defined');
+    }
     const accessExpiration =
       this.configService.get<string>('JWT_ACCESS_EXPIRATION') || '15m';
 

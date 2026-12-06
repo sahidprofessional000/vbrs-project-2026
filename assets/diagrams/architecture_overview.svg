@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740" style="background:#ffffff; font-family:'Segoe UI', Arial, sans-serif;">
+  <defs>
+    <linearGradient id="navyHdr" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f2b48" />
+      <stop offset="100%" stop-color="#1b4975" />
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <rect x="25" y="20" width="1030" height="54" rx="8" fill="url(#navyHdr)" />
+  <text x="540" y="53" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="bold" letter-spacing="0.8">VBRS SYSTEM ARCHITECTURE — ZERO-BUDGET ($0.00) 3-TIER DISTRIBUTED MONOLITH</text>
+
+  <!-- Layer 1: Presentation Layer -->
+  <rect x="25" y="92" width="1030" height="195" rx="10" fill="#f0f7ff" stroke="#93c5fd" stroke-width="2" filter="url(#cardShadow)" />
+  <rect x="42" y="102" width="330" height="26" rx="5" fill="#0f2b48" />
+  <text x="207" y="120" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">PRESENTATION LAYER (NEXT.JS 14 / REACT 18 / TS)</text>
+
+  <rect x="42" y="142" width="235" height="128" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="160" y="166" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Customer Experience</text>
+  <text x="160" y="187" text-anchor="middle" fill="#475569" font-size="11">/customer/home, /vehicles, /profile</text>
+  <text x="160" y="205" text-anchor="middle" fill="#475569" font-size="11">/report-breakdown (5MB Photo + GPS)</text>
+  <text x="160" y="223" text-anchor="middle" fill="#475569" font-size="11">/customer/track/[id] Live Map</text>
+  <text x="160" y="241" text-anchor="middle" fill="#0284c7" font-size="10" font-weight="bold">OriginalVehicleViewer (PBR 3D)</text>
+
+  <rect x="296" y="142" width="235" height="128" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="413" y="166" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Mechanic Workspace</text>
+  <text x="413" y="187" text-anchor="middle" fill="#475569" font-size="11">/mechanic/home, /overview, /portal</text>
+  <text x="413" y="205" text-anchor="middle" fill="#475569" font-size="11">Dispatch Radar &amp; Atomic Claim</text>
+  <text x="413" y="223" text-anchor="middle" fill="#475569" font-size="11">8-Subsystem CAD 3D Hologram</text>
+  <text x="413" y="241" text-anchor="middle" fill="#0284c7" font-size="10" font-weight="bold">MechanicHologramViewer (Free Orbit)</text>
+
+  <rect x="550" y="142" width="235" height="128" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="667" y="166" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Admin Command Center</text>
+  <text x="667" y="187" text-anchor="middle" fill="#475569" font-size="11">/admin/dashboard Fleet KPIs</text>
+  <text x="667" y="205" text-anchor="middle" fill="#475569" font-size="11">Technician Credential Vetting Gate</text>
+  <text x="667" y="223" text-anchor="middle" fill="#475569" font-size="11">Dispute Resolution &amp; Audit Explorer</text>
+  <text x="667" y="241" text-anchor="middle" fill="#0284c7" font-size="10" font-weight="bold">Recharts + Live SQL Aggregates</text>
+
+  <rect x="804" y="142" width="234" height="128" rx="6" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5" />
+  <text x="921" y="166" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="bold">Client FOSS Engines</text>
+  <text x="921" y="187" text-anchor="middle" fill="#475569" font-size="11">Three.js + R3F + Drei + Draco WASM</text>
+  <text x="921" y="205" text-anchor="middle" fill="#475569" font-size="11">Leaflet 1.9 + OpenStreetMap Tiles</text>
+  <text x="921" y="223" text-anchor="middle" fill="#475569" font-size="11">Socket.IO Client Telemetry Stream</text>
+  <text x="921" y="241" text-anchor="middle" fill="#475569" font-size="11">Tailwind CSS + Framer Motion</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="540" y1="287" x2="540" y2="322" stroke="#0f2b48" stroke-width="2.5" />
+  <polygon points="540,326 534,316 546,316" fill="#0f2b48" />
+  <text x="556" y="310" fill="#0f2b48" font-size="11" font-weight="bold">HTTP/REST JSON (/api/* + Bearer JWT + ValidationPipe)  &amp;  Socket.IO WebSockets</text>
+
+  <!-- Layer 2: Application Services Layer -->
+  <rect x="25" y="330" width="1030" height="220" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2" filter="url(#cardShadow)" />
+  <rect x="42" y="340" width="330" height="26" rx="5" fill="#581c87" />
+  <text x="207" y="358" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">APPLICATION LAYER (NESTJS 10 / NODE.JS / SWAGGER)</text>
+
+  <rect x="42" y="380" width="185" height="152" rx="6" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" />
+  <text x="134" y="403" text-anchor="middle" fill="#581c87" font-size="12" font-weight="bold">AuthModule &amp; RBAC</text>
+  <text x="134" y="424" text-anchor="middle" fill="#475569" font-size="10.5">Passport JWT + HttpOnly Refresh</text>
+  <text x="134" y="442" text-anchor="middle" fill="#475569" font-size="10.5">Bcrypt Hashing (12 Rounds)</text>
+  <text x="134" y="460" text-anchor="middle" fill="#475569" font-size="10.5">SHA-256 Token Rotation</text>
+  <text x="134" y="478" text-anchor="middle" fill="#475569" font-size="10.5">RolesGuard (Customer/Mech/Admin)</text>
+  <text x="134" y="496" text-anchor="middle" fill="#475569" font-size="10.5">OWASP Security Headers</text>
+
+  <rect x="244" y="380" width="185" height="152" rx="6" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" />
+  <text x="336" y="403" text-anchor="middle" fill="#581c87" font-size="12" font-weight="bold">Customer &amp; Breakdowns</text>
+  <text x="336" y="424" text-anchor="middle" fill="#475569" font-size="10.5">Vehicle Garage &amp; VIN CRUD</text>
+  <text x="336" y="442" text-anchor="middle" fill="#475569" font-size="10.5">SavedAddress GPS Bookmarks</text>
+  <text x="336" y="460" text-anchor="middle" fill="#475569" font-size="10.5">Multer Disk Upload (5MB/MIME)</text>
+  <text x="336" y="478" text-anchor="middle" fill="#475569" font-size="10.5">BreakdownTriageService</text>
+  <text x="336" y="496" text-anchor="middle" fill="#475569" font-size="10.5">DiagnosticsService (Rules)</text>
+
+  <rect x="446" y="380" width="188" height="152" rx="6" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" />
+  <text x="540" y="403" text-anchor="middle" fill="#581c87" font-size="12" font-weight="bold">Mechanics &amp; Proximity</text>
+  <text x="540" y="424" text-anchor="middle" fill="#475569" font-size="10.5">Haversine Great-Circle Math</text>
+  <text x="540" y="442" text-anchor="middle" fill="#475569" font-size="10.5">Privacy Coordinate Fuzzing</text>
+  <text x="540" y="460" text-anchor="middle" fill="#475569" font-size="10.5">Availability Beacon &amp; Radius</text>
+  <text x="540" y="478" text-anchor="middle" fill="#475569" font-size="10.5">Atomic Dispatch Lock ($tx)</text>
+  <text x="540" y="496" text-anchor="middle" fill="#475569" font-size="10.5">409 Conflict Race Shield</text>
+
+  <rect x="651" y="380" width="185" height="152" rx="6" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" />
+  <text x="743" y="403" text-anchor="middle" fill="#581c87" font-size="12" font-weight="bold">Lifecycle &amp; Events</text>
+  <text x="743" y="424" text-anchor="middle" fill="#475569" font-size="10.5">9-State Request FSM Guard</text>
+  <text x="743" y="442" text-anchor="middle" fill="#475569" font-size="10.5">ServiceStatusHistory Log</text>
+  <text x="743" y="460" text-anchor="middle" fill="#475569" font-size="10.5">Diagnostic/Labor/Parts Quote</text>
+  <text x="743" y="478" text-anchor="middle" fill="#475569" font-size="10.5">EventsGateway (Socket.IO)</text>
+  <text x="743" y="496" text-anchor="middle" fill="#475569" font-size="10.5">Room Isolation (request:id)</text>
+
+  <rect x="853" y="380" width="185" height="152" rx="6" fill="#ffffff" stroke="#e9d5ff" stroke-width="1.5" />
+  <text x="945" y="403" text-anchor="middle" fill="#581c87" font-size="12" font-weight="bold">Governance &amp; Reviews</text>
+  <text x="945" y="424" text-anchor="middle" fill="#475569" font-size="10.5">Bayesian Weighted Reputation</text>
+  <text x="945" y="442" text-anchor="middle" fill="#475569" font-size="10.5">License Vetting (Approve/Reject)</text>
+  <text x="945" y="460" text-anchor="middle" fill="#475569" font-size="10.5">Disputes (ComplaintsController)</text>
+  <text x="945" y="478" text-anchor="middle" fill="#475569" font-size="10.5">Real PostgreSQL SQL Analytics</text>
+  <text x="945" y="496" text-anchor="middle" fill="#475569" font-size="10.5">Immutable AuditLog Explorer</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="390" y1="550" x2="390" y2="585" stroke="#0f2b48" stroke-width="2.5" />
+  <polygon points="390,589 384,579 396,579" fill="#0f2b48" />
+  <text x="405" y="573" fill="#0f2b48" font-size="11" font-weight="bold">Prisma ORM 5.14 Type-Safe Client ($transaction + $queryRaw)</text>
+
+  <line x1="890" y1="550" x2="890" y2="585" stroke="#0f2b48" stroke-width="2.5" />
+  <polygon points="890,589 884,579 896,579" fill="#0f2b48" />
+  <text x="905" y="573" fill="#0f2b48" font-size="11" font-weight="bold">Disk Stream</text>
+
+  <!-- Layer 3: Persistence & Storage Layer -->
+  <rect x="25" y="592" width="760" height="125" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2" filter="url(#cardShadow)" />
+  <rect x="42" y="602" width="320" height="26" rx="5" fill="#065f46" />
+  <text x="202" y="620" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">PERSISTENCE LAYER (POSTGRESQL 16 — 15 MODELS)</text>
+
+  <rect x="42" y="640" width="165" height="64" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+  <text x="124" y="661" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="bold">Identity &amp; Fleet</text>
+  <text x="124" y="678" text-anchor="middle" fill="#475569" font-size="9.5">User, RefreshToken,</text>
+  <text x="124" y="692" text-anchor="middle" fill="#475569" font-size="9.5">Vehicle, SavedAddress</text>
+
+  <rect x="220" y="640" width="180" height="64" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+  <text x="310" y="661" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="bold">Technicians &amp; Radar</text>
+  <text x="310" y="678" text-anchor="middle" fill="#475569" font-size="9.5">MechanicProfile,</text>
+  <text x="310" y="692" text-anchor="middle" fill="#475569" font-size="9.5">MechanicService, Location</text>
+
+  <rect x="413" y="640" width="180" height="64" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+  <text x="503" y="661" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="bold">Dispatch Lifecycle</text>
+  <text x="503" y="678" text-anchor="middle" fill="#475569" font-size="9.5">BreakdownReport, ReportImage,</text>
+  <text x="503" y="692" text-anchor="middle" fill="#475569" font-size="9.5">ServiceRequest, StatusHistory</text>
+
+  <rect x="606" y="640" width="165" height="64" rx="5" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5" />
+  <text x="688" y="661" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="bold">Trust &amp; Governance</text>
+  <text x="688" y="678" text-anchor="middle" fill="#475569" font-size="9.5">Review, Complaint,</text>
+  <text x="688" y="692" text-anchor="middle" fill="#475569" font-size="9.5">Notification, AuditLog</text>
+
+  <!-- Local Storage Box -->
+  <rect x="804" y="592" width="251" height="125" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="2" filter="url(#cardShadow)" />
+  <rect x="820" y="602" width="220" height="26" rx="5" fill="#b45309" />
+  <text x="930" y="620" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">LOCAL MEDIA &amp; 3D ASSETS</text>
+  <text x="930" y="654" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="bold">Local Multer Upload Vault</text>
+  <text x="930" y="672" text-anchor="middle" fill="#475569" font-size="10">uploads/breakdowns/ (UUID filenames)</text>
+  <text x="930" y="692" text-anchor="middle" fill="#475569" font-size="10">/public/models/car.glb + /draco WASM</text>
+</svg>

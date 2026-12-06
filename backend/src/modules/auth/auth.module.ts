@@ -14,14 +14,18 @@ import { RolesGuard } from '../../common/guards/roles.guard';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: async (configService: ConfigService) => ({
-        secret:
-          configService.get<string>('JWT_ACCESS_SECRET') ||
-          'vbrs_jwt_access_super_secret_key_dev_2026_xyz',
-        signOptions: {
-          expiresIn: configService.get<string>('JWT_ACCESS_EXPIRATION') || '15m',
-        },
-      }),
+      useFactory: async (configService: ConfigService) => {
+        const secret = configService.get<string>('JWT_ACCESS_SECRET');
+        if (!secret) {
+          throw new Error('JWT_ACCESS_SECRET environment variable must be defined');
+        }
+        return {
+          secret,
+          signOptions: {
+            expiresIn: configService.get<string>('JWT_ACCESS_EXPIRATION') || '15m',
+          },
+        };
+      },
     }),
   ],
   controllers: [AuthController],
